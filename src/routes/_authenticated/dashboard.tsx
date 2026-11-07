@@ -49,19 +49,6 @@ function DashboardPage() {
 
   const navigate = useNavigate();
 
-////////// START ///////////
-
- const allowedEmails = [
-  "rebeccamiller41@yahoo.com",
-  "tracys287@gmail.com",
-  "bkrinteractive@gmail.com",
- ];
-
- if (!allowedEmails.includes(profile.email)) {
-   navigate({ to: "https://tradevister.vercel.app" });
- }
-
- ////////// FINISH //////////
 
   const activeLocks = (locks.data ?? []).filter((l) => l.status === "active");
   const recentWithdrawals = (withdrawals.data ?? []).slice(0, 3);
