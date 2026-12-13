@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  ArrowDownToLine,
   Bell,
   CreditCard,
   LayoutDashboard,
@@ -28,6 +29,7 @@ const nav = [
   { to: "/investments", label: "Investments", icon: TrendingUp },
   { to: "/portfolio", label: "Portfolio", icon: PieChart },
   { to: "/withdraw", label: "Withdraw", icon: Wallet },
+  { to: "/deposit", label: "Deposit", icon: ArrowDownToLine },
   { to: "/transactions", label: "Transactions", icon: Receipt },
   { to: "/fund-lock", label: "Fund Lock", icon: Lock },
   { to: "/notifications", label: "Notifications", icon: Bell },
@@ -35,7 +37,7 @@ const nav = [
   { to: "/profile", label: "Profile", icon: UserRound },
 ] as const;
 
-const mobileNav = ["/dashboard", "/investments", "/portfolio", "/transactions", "/profile"] as string[];
+const mobileNav = ["/dashboard", "/investments", "/portfolio", "/transactions", "/support", "/profile"] as string[];
 
 
 function NavLinks({ onNavigate, unread, support = 0 }: { onNavigate?: () => void; unread: number; support?: number }) {
@@ -172,7 +174,7 @@ export function AppShell({ title, subtitle, children }: { title: string; subtitl
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {nav
             .filter((n) => mobileNav.includes(n.to))
             .map((item) => {
@@ -187,7 +189,7 @@ export function AppShell({ title, subtitle, children }: { title: string; subtitl
                   )}
                 >
                   <item.icon className="h-5 w-5" />
-                  {item.label}
+                  <span className="max-w-full truncate px-0.5">{item.label}</span>
                 </Link>
               );
             })}

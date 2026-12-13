@@ -26,7 +26,8 @@ export function friendlyError(error: unknown, fallback = "Something went wrong. 
 
   if (/User already registered/i.test(cleaned)) return "An account with this email already exists.";
   if (/Invalid login credentials/i.test(cleaned)) return "Incorrect email or password.";
-  if (/Email not confirmed/i.test(cleaned)) return "Please confirm your email address first.";
+  if (/Email not confirmed/i.test(cleaned))
+    return "This account hasn't been activated yet. Please contact support.";
   if (!cleaned || cleaned.length > 220) return fallback;
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +13,7 @@ interface AuthState {
   loading: boolean;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
+  primeLoading: () => void;
 }
 
 const AuthContext = createContext<AuthState | undefined>(undefined);
@@ -24,51 +25,86 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const queryClient = useQueryClient();
 
-  const loadContext = async (uid: string | undefined) => {
+  // Track the user ID whose roles we have already loaded.
+  // If the same user triggers another event (TOKEN_REFRESHED, duplicate
+  // SIGNED_IN) we update the session token silently without re-running the
+  // DB query or toggling loading — that is what causes the blink.
+  const loadedUidRef = useRef<string | null>(null);
+  const inflightRef  = useRef(0);
+
+  async function loadContext(uid: string | undefined) {
+    const ticket = ++inflightRef.current;
+
     if (!uid) {
-      setProfile(null);
-      setIsAdmin(false);
-      return;
-    }
-    const [{ data: p }, { data: roles }] = await Promise.all([
-      db.from("profiles").select("*").eq("id", uid).maybeSingle(),
-      db.from("user_roles").select("role").eq("user_id", uid),
-    ]);
-    setProfile((p as Profile) ?? null);
-    setIsAdmin(Boolean((roles ?? []).some((r: { role: string }) => r.role === "admin")));
-  };
-
-  useEffect(() => {
-    let active = true;
-
-    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
-      if (!active) return;
-      setSession(next);
-      if (event === "SIGNED_OUT") {
+      if (ticket === inflightRef.current) {
+        loadedUidRef.current = null;
         setProfile(null);
         setIsAdmin(false);
-        queryClient.clear();
-        return;
       }
-      if (next?.user) {
-        setTimeout(() => {
-          void loadContext(next.user.id);
-        }, 0);
-      }
-    });
+      return;
+    }
 
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return;
-      setSession(data.session);
-      await loadContext(data.session?.user.id);
-      setLoading(false);
-    });
-    
+    const [{ data: p }, { data: adminResult }] = await Promise.all([
+      db.from("profiles").select("*").eq("id", uid).maybeSingle(),
+      db.rpc("has_role", { _user_id: uid, _role: "admin" }),
+    ]);
+
+    if (ticket !== inflightRef.current) return; // superseded — discard
+
+    loadedUidRef.current = uid;
+    setProfile((p as Profile) ?? null);
+    setIsAdmin(adminResult === true);
+  }
+
+  useEffect(() => {
+    let mounted = true;
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, s) => {
+        if (!mounted) return;
+
+        if (event === "SIGNED_OUT") {
+          loadedUidRef.current = null;
+          setSession(null);
+          setProfile(null);
+          setIsAdmin(false);
+          setLoading(false);
+          queryClient.clear();
+          return;
+        }
+
+        const uid = s?.user?.id;
+
+        // TOKEN_REFRESHED: the user identity hasn't changed — just swap the
+        // session object silently. No loading state change, no DB query.
+        if (event === "TOKEN_REFRESHED") {
+          setSession(s);
+          return;
+        }
+
+        // If this event is for the same user we already loaded (e.g. a
+        // duplicate SIGNED_IN that Supabase emits right after INITIAL_SESSION),
+        // just update the session token without re-running the role check.
+        if (uid && uid === loadedUidRef.current) {
+          setSession(s);
+          return;
+        }
+
+        // New user or first load — run the full role check.
+        setSession(s);
+        setLoading(true);
+
+        void loadContext(uid).then(() => {
+          if (mounted) setLoading(false);
+        });
+      },
+    );
+
     return () => {
-      active = false;
-      sub.subscription.unsubscribe();
+      mounted = false;
+      subscription.unsubscribe();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const value = useMemo<AuthState>(
@@ -78,8 +114,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       isAdmin,
       loading,
+      primeLoading: () => setLoading(true),
       refreshProfile: async () => {
-        await loadContext(session?.user.id);
+        // Force a fresh role check regardless of cache.
+        loadedUidRef.current = null;
+        setLoading(true);
+        await loadContext(session?.user?.id);
+        setLoading(false);
       },
       signOut: async () => {
         await queryClient.cancelQueries();

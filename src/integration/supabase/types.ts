@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -77,6 +77,39 @@ export type Database = {
           reason?: string | null
           reference?: string
           target_user_id?: string | null
+        }
+        Relationships: []
+      }
+      deposit_methods: {
+        Row: {
+          active: boolean
+          asset: string
+          created_at: string
+          id: string
+          instructions: string
+          network: string
+          updated_at: string
+          wallet_address: string
+        }
+        Insert: {
+          active?: boolean
+          asset: string
+          created_at?: string
+          id?: string
+          instructions?: string
+          network: string
+          updated_at?: string
+          wallet_address?: string
+        }
+        Update: {
+          active?: boolean
+          asset?: string
+          created_at?: string
+          id?: string
+          instructions?: string
+          network?: string
+          updated_at?: string
+          wallet_address?: string
         }
         Relationships: []
       }
@@ -723,6 +756,11 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_check_user_deletion: { Args: { _target: string }; Returns: Json }
+      admin_delete_deposit_method: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
       admin_delete_kyc: {
         Args: { _id: string; _reason?: string }
         Returns: undefined
@@ -1084,6 +1122,33 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_upsert_deposit_method: {
+        Args: {
+          _active: boolean
+          _asset: string
+          _id: string
+          _instructions: string
+          _network: string
+          _reason: string
+          _wallet_address: string
+        }
+        Returns: {
+          active: boolean
+          asset: string
+          created_at: string
+          id: string
+          instructions: string
+          network: string
+          updated_at: string
+          wallet_address: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "deposit_methods"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_upsert_notification: {
         Args: {
           _created_at: string
@@ -1139,6 +1204,7 @@ export type Database = {
       }
       available_balance: { Args: { _user_id: string }; Returns: number }
       claim_first_admin: { Args: never; Returns: boolean }
+      ensure_initial_admin: { Args: never; Returns: boolean }
       clean_support_message: { Args: { _m: string }; Returns: string }
       close_investment: {
         Args: { _id: string; _reason?: string }

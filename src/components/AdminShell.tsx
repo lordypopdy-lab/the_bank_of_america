@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
@@ -7,10 +7,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  ShieldAlert,
   ShieldCheck,
   TrendingUp,
   Users,
   MessageCircle,
+  Wallet,
 } from "lucide-react";
 import { useAdminConversations, useSupportRealtime } from "@/hooks/useSupport";
 import { cn } from "@/lib/utils";
@@ -25,13 +27,14 @@ const nav = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard },
   { to: "/admin/users", label: "Users", icon: Users },
   { to: "/admin/withdrawals", label: "Withdrawals", icon: ArrowLeftRight },
+  { to: "/admin/withdrawal-settings", label: "Withdrawal settings", icon: ShieldAlert },
+  { to: "/admin/deposits", label: "Deposit management", icon: Wallet },
   { to: "/admin/investments", label: "Investments", icon: TrendingUp },
   { to: "/admin/assets", label: "Assets & simulation", icon: CandlestickChart },
   { to: "/admin/kyc", label: "KYC review", icon: ShieldCheck },
   { to: "/admin/support", label: "Customer Support", icon: MessageCircle },
   { to: "/admin/activity", label: "Audit log", icon: Activity },
 ] as const;
-
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { isAdmin } = useAuth();

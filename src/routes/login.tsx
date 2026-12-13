@@ -4,7 +4,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { friendlyError } from "@/lib/db";
+import { db, friendlyError } from "@/lib/db";
 import { AuthLayout } from "@/components/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,11 +54,15 @@ function LoginPage() {
       email: parsed.data.email,
       password: parsed.data.password,
     });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       setFormError(friendlyError(error, "We couldn't sign you in. Please try again."));
       return;
     }
+    // If no administrator exists yet, this sign-in claims the initial admin
+    // role (see migration 0008). No effect once an admin already exists.
+    await db.rpc("ensure_initial_admin");
+    setLoading(false);
     toast.success("Welcome back");
     navigate({ to: "/dashboard", replace: true });
   };

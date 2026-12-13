@@ -7,10 +7,9 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/useAuth";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -22,7 +21,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The 333 page you're looking for doesn't exist or has been moved.
+          The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
@@ -37,13 +36,9 @@ function NotFoundComponent() {
   );
 }
 
-
 function ErrorComponent({ error, reset }: import("@tanstack/react-router").ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -87,24 +82,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Vaultline is a premium digital banking experience with real-time balances, secure withdrawal requests, time-locked savings and full administrative controls.",
       },
-      { property: "og:title", content: "Vaultline — Modern Digital Banking Platform" },
-      {
-        property: "og:description",
-        content: "Vaultline is a premium digital banking experience with real-time balances, secure withdrawal requests, time-locked savings and full administrative controls.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vaultline — Modern Digital Banking Platform" },
+      /* ── Open Graph ── */
+      { property: "og:title",       content: "Vaultline — Modern Digital Banking Platform" },
+      { property: "og:description", content: "Vaultline is a premium digital banking experience with real-time balances, secure withdrawal requests, time-locked savings and full administrative controls." },
+      { property: "og:type",        content: "website" },
+      { property: "og:url",         content: "https://veltrix-x.vercel.app" },
+      { property: "og:site_name",   content: "Vaultline" },
+      { property: "og:image",       content: "https://veltrix-x.vercel.app/og-image.png" },
+      { property: "og:image:width",  content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt",    content: "Vaultline — Modern Digital Banking Platform" },
+      { property: "og:image:type",   content: "image/png" },
+      /* ── Twitter / X ── */
+      { name: "twitter:card",        content: "summary_large_image" },
+      { name: "twitter:title",       content: "Vaultline — Modern Digital Banking Platform" },
       { name: "twitter:description", content: "Vaultline is a premium digital banking experience with real-time balances, secure withdrawal requests, time-locked savings and full administrative controls." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9b41e61f59aac1e640727fc68b84d283/id-preview-f8297b64--8c1ce9d0-4ba9-4b8d-becd-d3ae923b3bcb.lovable.app-1786406020844.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9b41e61f59aac1e640727fc68b84d283/id-preview-f8297b64--8c1ce9d0-4ba9-4b8d-becd-d3ae923b3bcb.lovable.app-1786406020844.png" },
+      { name: "twitter:image",       content: "https://veltrix-x.vercel.app/og-image.png" },
+      { name: "twitter:image:alt",   content: "Vaultline — Modern Digital Banking Platform" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -13,9 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDepositRouteImport } from './routes/_authenticated/deposit'
 import { Route as AuthenticatedFundLockRouteImport } from './routes/_authenticated/fund-lock'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedPortfolioRouteImport } from './routes/_authenticated/portfolio'
@@ -26,11 +26,13 @@ import { Route as AuthenticatedWithdrawRouteImport } from './routes/_authenticat
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminAssetsRouteImport } from './routes/admin.assets'
+import { Route as AdminDepositsRouteImport } from './routes/admin.deposits'
 import { Route as AdminInvestmentsRouteImport } from './routes/admin.investments'
 import { Route as AdminKycRouteImport } from './routes/admin.kyc'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as AdminSupportRouteImport } from './routes/admin.support'
+import { Route as AdminWithdrawalSettingsRouteImport } from './routes/admin.withdrawal-settings'
 import { Route as AdminWithdrawalsRouteImport } from './routes/admin.withdrawals'
 import { Route as AuthenticatedInvestmentsIndexRouteImport } from './routes/_authenticated/investments.index'
 import { Route as AuthenticatedInvestmentsIdRouteImport } from './routes/_authenticated/investments.$id'
@@ -56,11 +58,6 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -69,6 +66,11 @@ const SignupRoute = SignupRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDepositRoute = AuthenticatedDepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedFundLockRoute = AuthenticatedFundLockRouteImport.update({
@@ -123,6 +125,11 @@ const AdminAssetsRoute = AdminAssetsRouteImport.update({
   path: '/admin/assets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminDepositsRoute = AdminDepositsRouteImport.update({
+  id: '/admin/deposits',
+  path: '/admin/deposits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminInvestmentsRoute = AdminInvestmentsRouteImport.update({
   id: '/admin/investments',
   path: '/admin/investments',
@@ -146,6 +153,11 @@ const AdminSetupRoute = AdminSetupRouteImport.update({
 const AdminSupportRoute = AdminSupportRouteImport.update({
   id: '/admin/support',
   path: '/admin/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminWithdrawalSettingsRoute = AdminWithdrawalSettingsRouteImport.update({
+  id: '/admin/withdrawal-settings',
+  path: '/admin/withdrawal-settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminWithdrawalsRoute = AdminWithdrawalsRouteImport.update({
@@ -180,9 +192,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deposit': typeof AuthenticatedDepositRoute
   '/fund-lock': typeof AuthenticatedFundLockRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
@@ -192,11 +204,13 @@ export interface FileRoutesByFullPath {
   '/withdraw': typeof AuthenticatedWithdrawRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/assets': typeof AdminAssetsRoute
+  '/admin/deposits': typeof AdminDepositsRoute
   '/admin/investments': typeof AdminInvestmentsRoute
   '/admin/kyc': typeof AdminKycRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/admin/support': typeof AdminSupportRoute
+  '/admin/withdrawal-settings': typeof AdminWithdrawalSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/admin/': typeof AdminIndexRoute
   '/investments/$id': typeof AuthenticatedInvestmentsIdRoute
@@ -208,9 +222,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deposit': typeof AuthenticatedDepositRoute
   '/fund-lock': typeof AuthenticatedFundLockRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
@@ -220,11 +234,13 @@ export interface FileRoutesByTo {
   '/withdraw': typeof AuthenticatedWithdrawRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/assets': typeof AdminAssetsRoute
+  '/admin/deposits': typeof AdminDepositsRoute
   '/admin/investments': typeof AdminInvestmentsRoute
   '/admin/kyc': typeof AdminKycRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/admin/support': typeof AdminSupportRoute
+  '/admin/withdrawal-settings': typeof AdminWithdrawalSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/admin': typeof AdminIndexRoute
   '/investments/$id': typeof AuthenticatedInvestmentsIdRoute
@@ -238,9 +254,9 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/deposit': typeof AuthenticatedDepositRoute
   '/_authenticated/fund-lock': typeof AuthenticatedFundLockRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/portfolio': typeof AuthenticatedPortfolioRoute
@@ -250,11 +266,13 @@ export interface FileRoutesById {
   '/_authenticated/withdraw': typeof AuthenticatedWithdrawRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/assets': typeof AdminAssetsRoute
+  '/admin/deposits': typeof AdminDepositsRoute
   '/admin/investments': typeof AdminInvestmentsRoute
   '/admin/kyc': typeof AdminKycRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/admin/support': typeof AdminSupportRoute
+  '/admin/withdrawal-settings': typeof AdminWithdrawalSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/admin/': typeof AdminIndexRoute
   '/_authenticated/investments/$id': typeof AuthenticatedInvestmentsIdRoute
@@ -268,9 +286,9 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
-    | '/reset-password'
     | '/signup'
     | '/dashboard'
+    | '/deposit'
     | '/fund-lock'
     | '/notifications'
     | '/portfolio'
@@ -280,11 +298,13 @@ export interface FileRouteTypes {
     | '/withdraw'
     | '/admin/activity'
     | '/admin/assets'
+    | '/admin/deposits'
     | '/admin/investments'
     | '/admin/kyc'
     | '/admin/login'
     | '/admin/setup'
     | '/admin/support'
+    | '/admin/withdrawal-settings'
     | '/admin/withdrawals'
     | '/admin/'
     | '/investments/$id'
@@ -296,9 +316,9 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
-    | '/reset-password'
     | '/signup'
     | '/dashboard'
+    | '/deposit'
     | '/fund-lock'
     | '/notifications'
     | '/portfolio'
@@ -308,11 +328,13 @@ export interface FileRouteTypes {
     | '/withdraw'
     | '/admin/activity'
     | '/admin/assets'
+    | '/admin/deposits'
     | '/admin/investments'
     | '/admin/kyc'
     | '/admin/login'
     | '/admin/setup'
     | '/admin/support'
+    | '/admin/withdrawal-settings'
     | '/admin/withdrawals'
     | '/admin'
     | '/investments/$id'
@@ -325,9 +347,9 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/forgot-password'
     | '/login'
-    | '/reset-password'
     | '/signup'
     | '/_authenticated/dashboard'
+    | '/_authenticated/deposit'
     | '/_authenticated/fund-lock'
     | '/_authenticated/notifications'
     | '/_authenticated/portfolio'
@@ -337,11 +359,13 @@ export interface FileRouteTypes {
     | '/_authenticated/withdraw'
     | '/admin/activity'
     | '/admin/assets'
+    | '/admin/deposits'
     | '/admin/investments'
     | '/admin/kyc'
     | '/admin/login'
     | '/admin/setup'
     | '/admin/support'
+    | '/admin/withdrawal-settings'
     | '/admin/withdrawals'
     | '/admin/'
     | '/_authenticated/investments/$id'
@@ -355,15 +379,16 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   AdminActivityRoute: typeof AdminActivityRoute
   AdminAssetsRoute: typeof AdminAssetsRoute
+  AdminDepositsRoute: typeof AdminDepositsRoute
   AdminInvestmentsRoute: typeof AdminInvestmentsRoute
   AdminKycRoute: typeof AdminKycRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AdminSupportRoute: typeof AdminSupportRoute
+  AdminWithdrawalSettingsRoute: typeof AdminWithdrawalSettingsRoute
   AdminWithdrawalsRoute: typeof AdminWithdrawalsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminUsersIdRoute: typeof AdminUsersIdRoute
@@ -400,13 +425,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -419,6 +437,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/deposit': {
+      id: '/_authenticated/deposit'
+      path: '/deposit'
+      fullPath: '/deposit'
+      preLoaderRoute: typeof AuthenticatedDepositRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/fund-lock': {
@@ -491,6 +516,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAssetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/deposits': {
+      id: '/admin/deposits'
+      path: '/admin/deposits'
+      fullPath: '/admin/deposits'
+      preLoaderRoute: typeof AdminDepositsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/investments': {
       id: '/admin/investments'
       path: '/admin/investments'
@@ -524,6 +556,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/support'
       fullPath: '/admin/support'
       preLoaderRoute: typeof AdminSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/withdrawal-settings': {
+      id: '/admin/withdrawal-settings'
+      path: '/admin/withdrawal-settings'
+      fullPath: '/admin/withdrawal-settings'
+      preLoaderRoute: typeof AdminWithdrawalSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/withdrawals': {
@@ -566,6 +605,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDepositRoute: typeof AuthenticatedDepositRoute
   AuthenticatedFundLockRoute: typeof AuthenticatedFundLockRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedPortfolioRoute: typeof AuthenticatedPortfolioRoute
@@ -579,6 +619,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDepositRoute: AuthenticatedDepositRoute,
   AuthenticatedFundLockRoute: AuthenticatedFundLockRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedPortfolioRoute: AuthenticatedPortfolioRoute,
@@ -598,15 +639,16 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   AdminActivityRoute: AdminActivityRoute,
   AdminAssetsRoute: AdminAssetsRoute,
+  AdminDepositsRoute: AdminDepositsRoute,
   AdminInvestmentsRoute: AdminInvestmentsRoute,
   AdminKycRoute: AdminKycRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminSetupRoute: AdminSetupRoute,
   AdminSupportRoute: AdminSupportRoute,
+  AdminWithdrawalSettingsRoute: AdminWithdrawalSettingsRoute,
   AdminWithdrawalsRoute: AdminWithdrawalsRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminUsersIdRoute: AdminUsersIdRoute,

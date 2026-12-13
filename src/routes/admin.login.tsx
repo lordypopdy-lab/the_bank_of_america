@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { db, friendlyError } from "@/lib/db";
+import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/components/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,6 +32,7 @@ const schema = z.object({
 
 function AdminLoginPage() {
   const navigate = useNavigate();
+  const { primeLoading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -46,29 +48,36 @@ function AdminLoginPage() {
     }
     setFormError("");
     setLoading(true);
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email: parsed.data.email,
       password: parsed.data.password,
     });
+
     if (error || !data.user) {
       setLoading(false);
       setFormError(friendlyError(error, "We couldn't sign you in."));
       return;
     }
 
-    const { data: isAdmin } = await db.rpc("has_role", {
+    // Verify admin role before navigating. has_role is SECURITY DEFINER
+    // so it always works regardless of RLS policies.
+    const { data: isAdmin, error: roleError } = await db.rpc("has_role", {
       _user_id: data.user.id,
       _role: "admin",
     });
-    setLoading(false);
 
-    if (!isAdmin) {
+    if (roleError || !isAdmin) {
       await supabase.auth.signOut();
+      setLoading(false);
       setFormError("This account does not have administrator access.");
       return;
     }
 
     toast.success("Welcome to the admin console");
+    // Set loading=true in AuthContext BEFORE navigating so AdminShell
+    // renders the spinner on its first paint instead of the denied screen.
+    primeLoading();
     navigate({ to: "/admin", replace: true });
   };
 

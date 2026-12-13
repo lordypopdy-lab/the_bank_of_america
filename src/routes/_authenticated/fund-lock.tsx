@@ -51,7 +51,6 @@ function FundLockPage() {
   const released = (locks.data ?? []).filter((l) => l.status !== "active");
   const lockedTotal = active.reduce((s, l) => s + Number(l.amount), 0);
 
-
   const mutation = useMutation({
     mutationFn: async (values: z.infer<typeof schema>) => {
       const { error } = await db.rpc("create_fund_lock", {

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { AdminShell } from "@/components/AdminShell";
 import { AdminRoleCard } from "@/components/AdminRoleCard";
+import { AdminAccountSecurityCard } from "@/components/AdminAccountSecurityCard";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TransactionRow } from "@/components/TransactionRow";
@@ -292,6 +293,7 @@ function AdminUserDetailPage() {
       <div className="grid gap-5 xl:grid-cols-[1fr_1.1fr]">
         <div className="space-y-5">
           <AdminRoleCard userId={id} />
+          <AdminAccountSecurityCard userId={id} email={p.email} name={p.full_name} />
           <section className="surface-card p-6">
             <div className="flex items-center gap-4">
               <ProfileAvatar path={p.avatar_url} name={p.full_name} size="lg" />

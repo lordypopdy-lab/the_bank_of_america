@@ -57,7 +57,6 @@ function AssetPage() {
   const close = useCloseInvestment();
   const [amount, setAmount] = useState("");
 
-
   const mine = useMemo(
     () => (positions.data ?? []).filter((p) => p.asset_id === id),
     [positions.data, id],

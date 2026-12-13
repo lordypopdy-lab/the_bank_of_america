@@ -195,3 +195,99 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
 }
+
+/* ============================================================
+   LANDING PAGE ANIMATIONS
+   Only transform and opacity are animated (no layout shift).
+   All entrance animations run once on load with fill-mode: both.
+   prefers-reduced-motion: skip all animations, show final state.
+   ============================================================ */
+
+/* ── A. Hero text: fade + rise from 20px below ─────────────── */
+@keyframes vl-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── B1. Balance card entrance: fade + rise from 14px below ── */
+@keyframes vl-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── B2. Card infinite float: 5px up and back ─────────────── */
+@keyframes vl-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ── B3. "exactly" word: soft glow pulse on the gradient text */
+@keyframes vl-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0px transparent); }
+  50%       { filter: drop-shadow(0 0 8px oklch(0.7 0.16 250 / 55%)); }
+}
+
+/* ── B4. Number flash: neutral white scale + opacity pulse ── */
+/* "up" and "down" variants share the same keyframe.           */
+/* The subtle scale (1→1.03→1) is the only change; colour     */
+/* is kept neutral (white glow) so the existing palette is     */
+/* never modified. Total duration: 500ms (matches flashDurationMs). */
+@keyframes vl-flash {
+  0%   { opacity: 1; transform: scale(1); }
+  25%  { opacity: 1; transform: scale(1.03);
+         filter: drop-shadow(0 0 6px oklch(0.95 0.01 250 / 55%)); }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}
+
+/* ── Utility classes used by the landing page ──────────────── */
+
+/* Hero lines / badge — staggered via --vl-delay custom prop */
+@utility vl-rise {
+  animation: vl-rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--vl-delay, 0ms) both;
+}
+
+/* Balance card container entrance */
+@utility vl-card-enter {
+  animation: vl-card-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--vl-delay, 0ms) both;
+}
+
+/* Continuous float applied after entrance */
+@utility vl-float {
+  animation: vl-float 7s ease-in-out infinite;
+}
+
+/* "exactly" glow pulse — infinite, slow */
+@utility vl-glow-pulse {
+  animation: vl-glow-pulse 3.5s ease-in-out infinite;
+}
+
+/* Number flash — triggered by adding this class, removed after 500ms */
+@utility vl-flash {
+  animation: vl-flash 500ms ease-out both;
+}
+
+/* Reduced-motion overrides — instant final state, no floats */
+@media (prefers-reduced-motion: reduce) {
+  .vl-rise,
+  .vl-card-enter,
+  .vl-float,
+  .vl-glow-pulse,
+  .vl-flash {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

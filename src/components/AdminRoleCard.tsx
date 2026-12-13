@@ -37,7 +37,7 @@ export function AdminRoleCard({ userId }: { userId: string }) {
         <h2 className="font-semibold">Administrator access</h2>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
-        {isAdmin ? "This user is an administrator." : "This user is a regular customer."} At least one active administrator must always remain.
+        {isAdmin ? "This user is an administrator." : "This user is a regular customer."} If no administrator remains, the next user to sign in becomes the new administrator.
       </p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (recorded in audit log)" className="h-11 bg-background/60" />

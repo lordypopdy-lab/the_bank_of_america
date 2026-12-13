@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowLeftRight, Lock, ShieldAlert, Users, Wallet } from "lucide-react";
 import { AdminShell } from "@/components/AdminShell";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -31,7 +31,6 @@ function AdminOverviewPage() {
   const queue = (withdrawals.data ?? []).filter((w) =>
     ["pending", "under_review", "approved", "processing"].includes(w.status),
   );
-
 
   const stats = [
     { label: "Total users", value: String(o?.total_users ?? 0), icon: Users, tone: "text-primary-glow" },
